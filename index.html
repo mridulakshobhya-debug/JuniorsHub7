@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JuniorsHub — Dream • Build • Launch</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="orbs" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" />
+        <span>JUNIORSHUB</span>
+      </div>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="faq.html">FAQ</a>
+        <a href="ai.html">Chatbot</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="learning.html">Learning</a>
+        <a href="about.html">About us</a>
+        <a href="join.html" class="btn" id="joinBtn">Join</a>
+        <a href="#" class="btn" id="logoutBtn" style="display:none;">Logout</a>
+        <button id="themeToggle" class="btn" title="Toggle day/night mode" style="margin-left:16px;">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container">
+    <span class="chip">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Ages 8–17 • Learn by doing
+    </span>
+    <h1 class="title reveal">Dream it. Build it. <span class="brand-gradient">Sell it.</span></h1>
+    <p class="subtitle reveal">An interactive program that turns creative kids into real-world founders. Prototype ideas, practice money skills, and launch mini-businesses with mentorship, challenges, and a friendly marketplace.</p>
+
+    <div class="showcase">
+      <div class="card tilt reveal">
+        <div class="shine"></div>
+        <h3 class="mt-0">Starter Kit</h3>
+        <div class="ideas">
+          <div class="idea"><b>🧁 Snack Stand</b>Costing, pricing, & upsell tricks.</div>
+          <div class="idea"><b>🎨 Custom Stickers</b>Design → order → sell online.</div>
+          <div class="idea"><b>🧩 Tutoring Buddies</b>Teach your best subject.</div>
+          <div class="idea"><b>🐶 Pet Care</b>Booking, reviews, repeat customers.</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><h3>+120</h3><p>project templates</p></div>
+          <div class="stat"><h3>4–8 wks</h3><p>per launch cycle</p></div>
+          <div class="stat"><h3>0 ➜ ₹</h3><p>from idea to revenue</p></div>
+        </div>
+      </div>
+      <div class="card pop reveal">
+        <h3 class="mt-0">Live Dashboard</h3>
+        <p class="subtitle mt-0">Track profit, customers, and goals. Celebrate wins with badges.</p>
+        <div class="grid cols-3">
+          <div class="feature card"><span class="badge">Profit</span><h4>₹ 1,240</h4><p class="subtitle">This month</p></div>
+          <div class="feature card"><span class="badge">Customers</span><h4>86</h4><p class="subtitle">Happy buyers</p></div>
+          <div class="feature card"><span class="badge">Streak</span><h4>14 days</h4><p class="subtitle">Keep learning</p></div>
+        </div>
+        <div class="marquee">
+          <div class="marquee-track">
+            <span>🏆 Idea-a-thon Winners</span>
+            <span>💡 1K+ prototypes</span>
+            <span>🛍️ Marketplace Live</span>
+            <span>👩‍💻 Mentor Hours</span>
+            <span>📦 Safe Shipping Guides</span>
+            <span>🏆 Idea-a-thon Winners</span>
+            <span>💡 1K+ prototypes</span>
+            <span>🛍️ Marketplace Live</span>
+          </div>
+        </div>
+        <a href="#join" class="btn primary">Start Your First Venture</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Idea Generator -->
+  <section id="idea" class="container">
+          <div class="card reveal padding-32 border-radius-24">
+        <div class="flex-wrap">
+          <div class="font-28">💡</div>
+          <h2 class="mt-0 font-11">Business Idea Generator</h2>
+        </div>
+        <p class="subtitle mt-8">Stuck? Click below to spark your next BIG idea!</p>
+        <button id="generateIdeaBtn" class="btn primary font-11 padding-large width-fit">Generate Idea 🚀</button>
+        <div id="ideaResult" class="idea-result mt-20" aria-live="polite"></div>
+      </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+
+  <!-- Kidpreneur Images Section (from dashboard) -->
+        <div class="dashboard-images">
+        <img src="images/Bookstoteachkidshowtogive_BlogUpdate.png" alt="Kidpreneur Idea" class="dashboard-img">
+        <img src="images/img-banner.png" alt="Kidpreneurs Reading" class="dashboard-img medium">
+        <img src="images/Screenshot 2025-08-28 215000.png" alt="Kidpreneur Reading" class="dashboard-img small">
+        </div>
+    <div class="container">
+      <h2 class="section-title reveal">Everything a young founder needs</h2>
+      <p class="section-lead reveal">Built for safety and simplicity. Parents see the plan, kids do the magic. Learn skills that schools rarely teach: <code>money</code>, <code>marketing</code>, <code>customer care</code>, and <code>product design</code>.</p>
+
+              <div class="grid cols-4 mt-18">
+        <div class="card feature reveal">
+          <span class="badge">No-code Builder</span>
+          <h4>Click • Drag • Launch</h4>
+          <p class="subtitle">Make a product page and take test orders in minutes.</p>
+        </div>
+        <div class="card feature reveal">
+          <span class="badge">Money School</span>
+          <h4>Profit ≠ Pocket Money</h4>
+          <p class="subtitle">Learn costs, pricing, break-even, and how to reinvest.</p>
+        </div>
+        <div class="card feature reveal">
+          <span class="badge">Safe Market</span>
+          <h4>Parent Controls</h4>
+          <p class="subtitle">Verified buyers, private messages, and age-appropriate goals.</p>
+        </div>
+        <div class="card feature reveal">
+          <span class="badge">Mentors</span>
+          <h4>Founder Office Hours</h4>
+          <p class="subtitle">Get feedback from real entrepreneurs each week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section id="roadmap">
+    <div class="container">
+      <h2 class="section-title reveal">4-Week Launch Roadmap</h2>
+      <p class="section-lead reveal">A simple plan you can follow after school. Learn by building, sell ethically, and reflect weekly.</p>
+
+      <div class="timeline">
+        <div class="milestone reveal">
+          <b>Week 1 — Discover</b>
+          <p class="subtitle">Pick a problem, sketch a solution, and talk to 5 potential customers.</p>
+        </div>
+        <div class="milestone reveal">
+          <b>Week 2 — Prototype</b>
+          <p class="subtitle">Create a sample, test with friends, gather honest feedback.</p>
+        </div>
+        <div class="milestone reveal">
+          <b>Week 3 — Launch</b>
+          <p class="subtitle">Open pre-orders, announce on the marketplace, deliver your first batch.</p>
+        </div>
+        <div class="milestone reveal">
+          <b>Week 4 — Improve</b>
+          <p class="subtitle">Review costs, increase quality, plan your next release.</p>
+        </div>
+      </div>
+
+      <div class="cta-banner reveal" id="join">
+        <div>
+          <h3 class="mt-0">Ready to launch your mini-business?</h3>
+          <p class="subtitle mt-6">Join the next cohort. Get templates, mentor feedback, and market access.</p>
+        </div>
+        <div class="flex-wrap">
+          <a class="btn primary" href="venture.html">Start Your First Venture</a>
+          <a class="btn" href="ai.html">Ask a Question</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title reveal">FAQ</h2>
+      <div class="grid">
+        <details class="reveal"><summary>Is it safe for kids?</summary><p class="subtitle">Yes. We use parent dashboards, verified buyers, and clear community rules. No public contact details are shown.</p></details>
+        <details class="reveal"><summary>Do I need to code?</summary><p class="subtitle">No. Everything is guided. However, advanced learners can export their site and customize it.</p></details>
+        <details class="reveal"><summary>What if I fail?</summary><p class="subtitle">Then you learn. We review what didn’t work and try again with better data. Failure is part of the story.</p></details>
+        <details class="reveal"><summary>How much time does it take?</summary><p class="subtitle">3–5 hours per week is enough for most projects.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+          <div class="container flex-between">
+    <div class="logo opacity-85">
+      <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" /> JuniorsHub
+    </div>
+    <div>© <span id="year"></span> JuniorsHub Program • Learn. Build. Launch.</div>
+  </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+  // Show Logout if logged in, otherwise show Join
+  (function() {
+    function isLoggedIn() {
+      try {
+        return localStorage.getItem('juniorshub_current_user_id');
+      } catch { return false; }
+    }
+    var joinBtn = document.getElementById('joinBtn');
+    var logoutBtn = document.getElementById('logoutBtn');
+    if (isLoggedIn()) {
+      if (joinBtn) joinBtn.style.display = 'none';
+      if (logoutBtn) logoutBtn.style.display = '';
+      if (logoutBtn) logoutBtn.onclick = function() {
+        localStorage.removeItem('juniorshub_current_user_id');
+        window.location.reload();
+      };
+    } else {
+      if (joinBtn) joinBtn.style.display = '';
+      if (logoutBtn) logoutBtn.style.display = 'none';
+    }
+  })();
+  </script>
+</body>
+</html>

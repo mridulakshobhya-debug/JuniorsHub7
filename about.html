@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | JuniorsHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js" defer></script>
+</head>
+<body>
+  <div class="orbs" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" />
+        <span>JUNIORSHUB</span>
+      </div>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="faq.html">FAQ</a>
+        <a href="ai.html">Chatbot</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="learning.html">Learning</a>
+        <a href="about.html">About us</a>
+        <a href="join.html" class="btn" id="joinBtn">Join</a>
+        <a href="#" class="btn" id="logoutBtn" style="display:none;">Logout</a>
+        <button id="themeToggle" class="btn" title="Toggle day/night mode" style="margin-left:16px;">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="title brand-gradient">ABOUT US</h1>
+        <p class="subtitle">Empowering the next generation of young entrepreneurs with the tools, knowledge, and confidence to turn their ideas into reality.</p>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Our Mission</h2>
+        <p class="section-lead">We believe every child has the potential to be an entrepreneur. Our mission is to provide a comprehensive platform that teaches kids aged 8-16 the fundamentals of business, finance, and innovation through interactive learning experiences.</p>
+        
+        <div class="grid cols-3 mt-40">
+          <div class="card feature">
+            <div class="badge">Education</div>
+            <h4>Interactive Learning</h4>
+            <p>Gamified lessons that make business concepts fun and engaging for young minds.</p>
+          </div>
+          <div class="card feature">
+            <div class="badge">Innovation</div>
+            <h4>Real Projects</h4>
+            <p>Hands-on experience with actual business planning and execution tools.</p>
+          </div>
+          <div class="card feature">
+            <div class="badge">Community</div>
+            <h4>Peer Support</h4>
+            <p>Connect with other young entrepreneurs and share ideas in a safe environment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="timeline">
+          <div class="milestone">
+            <h4>1. Learn the Basics</h4>
+            <p>Start with our Money School modules covering fundamental business concepts like profit, costs, and pricing.</p>
+          </div>
+          <div class="milestone">
+            <h4>2. Generate Ideas</h4>
+            <p>Use our AI-powered business idea generator to explore different entrepreneurial opportunities.</p>
+          </div>
+          <div class="milestone">
+            <h4>3. Plan Your Venture</h4>
+            <p>Create detailed business plans with our guided templates and tools.</p>
+          </div>
+          <div class="milestone">
+            <h4>4. Track Progress</h4>
+            <p>Monitor your learning journey and business development with our interactive dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the Team -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Meet the Team</h2>
+        <p class="section-lead">The passionate individuals behind JuniorsHub, dedicated to nurturing the next generation of business leaders.</p>
+        
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="photo-wrap">
+              <img src="About-us images/Akshobhya.jpg" alt="Akshobhya" class="photo">
+            </div>
+            <h3>Akshobhya</h3>
+            <p class="role">Lead Developer</p>
+            <p class="bio">Full-stack developer with expertise in scalable web applications. Brings our ideas to life with clean, efficient code.</p>
+          </div>
+          
+          <div class="team-card">
+            <div class="photo-wrap">
+              <img src="About-us images/Vignesh.jpg" alt="Vignesh" class="photo">
+            </div>
+            <h3>Vignesh</h3>
+            <p class="role">CTO</p>
+            <p class="bio">Tech innovator specializing in AI and machine learning. Builds the intelligent systems that power our platform.</p>
+          </div>
+          
+          <div class="team-card">
+            <div class="photo-wrap">
+              <img src="About-us images/Akshith.jpg" alt="Akshith" class="photo">
+            </div>
+            <h3>Akshith</h3>
+            <p class="role">Head of Design</p>
+            <p class="bio">Creative director focused on user experience. Ensures every interaction is intuitive and engaging for young users.</p>
+          </div>
+          
+          <div class="team-card">
+            <div class="photo-wrap">
+              <img src="About-us images/Manas.jpg" alt="Manas" class="photo">
+            </div>
+            <h3>Manas</h3>
+            <p class="role">CEO & Founder</p>
+            <p class="bio">Visionary leader with 8+ years in education technology. Passionate about making entrepreneurship accessible to young minds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Our Core Values</h2>
+        <div class="values-grid">
+          <div class="value-card">
+            <h4>Innovation</h4>
+            <p>We constantly push boundaries to create cutting-edge learning experiences that inspire creativity.</p>
+          </div>
+          <div class="value-card">
+            <h4>Empowerment</h4>
+            <p>We believe in giving kids the confidence and tools they need to pursue their entrepreneurial dreams.</p>
+          </div>
+          <div class="value-card">
+            <h4>Safety</h4>
+            <p>Creating a secure, supportive environment where young minds can explore and learn without fear.</p>
+          </div>
+          <div class="value-card">
+            <h4>Excellence</h4>
+            <p>We maintain the highest standards in everything we do, from content quality to user experience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section>
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h3>Ready to Start Your Entrepreneurial Journey?</h3>
+            <p>Join thousands of young entrepreneurs who are already building their future with Kidpreneur.</p>
+          </div>
+          <a href="join.html" class="btn primary">Get Started Today</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container flex-between">
+      <div class="logo opacity-85">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" /> JuniorsHub
+      </div>
+      <div>© <span id="year"></span> JuniorsHub Program • Learn. Build. Launch.</div>
+    </div>
+  </footer>
+
+  <script src="user-database.js"></script>
+  <script>
+    // Check login status and update UI
+    function updateAuthUI() {
+      const loggedIn = localStorage.getItem('user');
+      const joinBtn = document.getElementById('joinBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      
+      if (loggedIn) {
+        joinBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+      } else {
+        joinBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
+      }
+    }
+
+    // Handle logout
+    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      localStorage.removeItem('user');
+      localStorage.removeItem('activeTab');
+      window.location.href = 'index.html';
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthUI();
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

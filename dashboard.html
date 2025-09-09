@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Dashboard | Kidpreneur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: var(--bg2,#12182a); color: var(--text,#e8ecff); font-family: Outfit, Arial, sans-serif; margin:0; }
+    .center { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+    .dashboard-card { background: var(--card,#0f1424cc); border-radius: 24px; box-shadow: 0 20px 40px #00000050; padding: 48px 32px; max-width: 520px; text-align: center; }
+    h1 { font-size:2.2rem; margin-bottom:12px; }
+    .stats { display:flex; justify-content:space-between; gap:24px; margin:32px 0; }
+    .stat { background:linear-gradient(180deg,#ffffff08,#ffffff03); border:1px solid var(--border,#aab3d3); border-radius:18px; padding:24px; flex:1; }
+    .stat h2 { margin:0 0 8px; font-size:2rem; }
+    .stat p { margin:0; color:var(--muted,#aab3d3); }
+  </style>
+</head>
+<body>
+  <div class="orbs" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" />
+        <span>JUNIORSHUB</span>
+      </div>
+      <nav>
+        <a href="#index.html#features">Features</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="faq.html">FAQ</a>
+        <a href="ai.html">Chatbot</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="learning.html">Learning</a>
+        <a href="about.html">About us</a>
+        <a href="join.html" class="btn" id="joinBtn">Join</a>
+        <a href="#" class="btn" id="logoutBtn" style="display:none;">Logout</a>
+        <button id="themeToggle" class="btn" title="Toggle day/night mode" style="margin-left:16px;">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <div class="center">
+    <div class="dashboard-card">
+      <h1>Live Dashboard</h1>
+      <div class="stats">
+        <div class="stat">
+          <h2 id="templates-count">+120</h2>
+          <p>Project Templates</p>
+        </div>
+        <div class="stat">
+          <h2 id="users-count">25</h2>
+          <p>Active Users</p>
+        </div>
+        <div class="stat">
+          <h2 id="revenue-count">₹2,500</h2>
+          <p>Total Revenue</p>
+        </div>
+      </div>
+      <div class="stats" style="margin-top: 24px;">
+        <div class="stat">
+          <h2 id="prototypes-count">1K+</h2>
+          <p>Prototypes</p>
+        </div>
+        <div class="stat">
+          <h2 id="ideas-count">15</h2>
+          <p>New Ideas Today</p>
+        </div>
+        <div class="stat">
+          <h2>4-8 WKS</h2>
+          <p>Per Launch Cycle</p>
+        </div>
+      </div>
+      <a href="venture.html" class="btn">Start Your First Venture</a>
+    </div>
+    <!-- Kidpreneur Images Section -->
+    <div class="dashboard-images" style="margin-top:40px; text-align:center;">
+      <img src="images/Bookstoteachkidshowtogive_BlogUpdate.png" alt="Kidpreneur Idea" style="max-width:340px; margin:12px; border-radius:18px; box-shadow:0 8px 32px #0002;">
+      <img src="images/img-banner.png" alt="Kidpreneurs Reading" style="max-width:420px; margin:12px; border-radius:18px; box-shadow:0 8px 32px #0002;">
+      <img src="images/Screenshot 2025-08-28 215000.png" alt="Kidpreneur Reading" style="max-width:220px; margin:12px; border-radius:18px; box-shadow:0 8px 32px #0002;">
+    </div>
+  </div>
+  <script>
+    // Truly Live Dashboard with random numbers going up and down
+    let stats = {
+      templates: 120,
+      prototypes: 1000,
+      activeUsers: 25,
+      revenue: 2500,
+      ideas: 15
+    };
+
+    // Add live indicator first
+    function addLiveIndicator() {
+      const liveIndicator = document.createElement('div');
+      liveIndicator.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+          <div style="width: 8px; height: 8px; background: #10b981; border-radius: 50%; margin-right: 8px; animation: pulse 2s infinite;"></div>
+          <span style="color: var(--brand2); font-weight: 600;">LIVE DATA</span>
+        </div>
+      `;
+      
+      const dashboardCard = document.querySelector('.dashboard-card');
+      dashboardCard.insertBefore(liveIndicator, dashboardCard.firstChild);
+      
+      // Add pulse animation
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes pulse {
+          0% { opacity: 1; }
+          50% { opacity: 0.5; }
+          100% { opacity: 1; }
+        }
+        .live-update {
+          animation: liveGlow 0.5s ease-in-out;
+        }
+        @keyframes liveGlow {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.05); }
+          100% { transform: scale(1); }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // Update individual stat with live animation
+    function updateStat(id, newValue, format) {
+      const element = document.getElementById(id);
+      if (!element) return;
+      
+      // Add live update animation
+      element.classList.add('live-update');
+      setTimeout(() => element.classList.remove('live-update'), 500);
+      
+      // Update the value
+      if (format === 'templates') {
+        element.textContent = `+${newValue}`;
+      } else if (format === 'prototypes') {
+        element.textContent = `${newValue}+`;
+      } else if (format === 'users') {
+        element.textContent = `${newValue}`;
+      } else if (format === 'revenue') {
+        element.textContent = `₹${newValue.toLocaleString()}`;
+      } else if (format === 'ideas') {
+        element.textContent = `${newValue}`;
+      }
+    }
+
+    // Generate random changes for each stat
+    function generateRandomChange(currentValue, minChange = -5, maxChange = 10) {
+      const change = Math.floor(Math.random() * (maxChange - minChange + 1)) + minChange;
+      return Math.max(0, currentValue + change);
+    }
+
+    // Update all stats with random changes
+    function updateAllStats() {
+      // Templates: mostly goes up, sometimes down
+      stats.templates = generateRandomChange(stats.templates, -2, 8);
+      updateStat('templates-count', stats.templates, 'templates');
+      
+      // Prototypes: steady growth with occasional dips
+      stats.prototypes = generateRandomChange(stats.prototypes, -10, 15);
+      updateStat('prototypes-count', stats.prototypes, 'prototypes');
+      
+      // Active Users: fluctuates more
+      stats.activeUsers = generateRandomChange(stats.activeUsers, -8, 12);
+      updateStat('users-count', stats.activeUsers, 'users');
+      
+      // Revenue: mostly increases, sometimes decreases
+      stats.revenue = generateRandomChange(stats.revenue, -200, 500);
+      updateStat('revenue-count', stats.revenue, 'revenue');
+      
+      // Ideas: varies a lot
+      stats.ideas = generateRandomChange(stats.ideas, -3, 7);
+      updateStat('ideas-count', stats.ideas, 'ideas');
+    }
+
+    // Start live updates immediately
+    addLiveIndicator();
+    
+    // Update every 1.5 seconds for more dynamic feel
+    setInterval(updateAllStats, 1500);
+    
+    // Initial update after 500ms
+    setTimeout(updateAllStats, 500);
+  </script>
+  <footer>
+    <div class="container flex-between">
+      <div class="logo opacity-85">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" /> JuniorsHub
+      </div>
+      <div>© <span id="year"></span> JuniorsHub Program • Learn. Build. Launch.</div>
+    </div>
+  </footer>
+</body>
+</html>

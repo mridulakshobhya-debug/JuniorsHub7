@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ | JuniorsHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="orbs" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" />
+        <span>JUNIORSHUB</span>
+      </div>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="faq.html">FAQ</a>
+        <a href="ai.html">Chatbot</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="learning.html">Learning</a>
+        <a href="about.html">About us</a>
+        <a href="join.html" class="btn" id="joinBtn">Join</a>
+        <a href="#" class="btn" id="logoutBtn" style="display:none;">Logout</a>
+        <button id="themeToggle" class="btn" title="Toggle day/night mode" style="margin-left:16px;">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="container" style="padding: 80px 0;">
+    <h2 class="section-title reveal">Frequently Asked Questions</h2>
+    <div class="grid">
+      <details class="reveal"><summary>Is it safe for kids?</summary><p class="subtitle">Yes. We use parent dashboards, verified buyers, and clear community rules. No public contact details are shown.</p></details>
+      <details class="reveal"><summary>Do I need to code?</summary><p class="subtitle">No. Everything is guided. However, advanced learners can export their site and customize it.</p></details>
+      <details class="reveal"><summary>What if I fail?</summary><p class="subtitle">Then you learn. We review what didn't work and try again with better data. Failure is part of the story.</p></details>
+      <details class="reveal"><summary>How much time does it take?</summary><p class="subtitle">3–5 hours per week is enough for most projects.</p></details>
+    </div>
+  </section>
+  <footer>
+    <div class="container flex-between">
+      <div class="logo opacity-85">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" /> JuniorsHub
+      </div>
+      <div>© <span id="year"></span> JuniorsHub Program • Learn. Build. Launch.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="user-database.js"></script>
+  <script>
+    // Update current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Check login status and show/hide logout button
+    function checkLoginStatus() {
+      if (window.isUserLoggedIn()) {
+        document.getElementById('joinBtn').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'inline-block';
+      } else {
+        document.getElementById('joinBtn').style.display = 'inline-block';
+        document.getElementById('logoutBtn').style.display = 'none';
+      }
+    }
+
+    // Initialize
+    checkLoginStatus();
+  </script>
+</body>
+</html>

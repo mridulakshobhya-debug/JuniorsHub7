@@ -1,0 +1,16 @@
+{
+  "name": "kidpreneur-website",
+  "version": "1.0.0",
+  "description": "Kidpreneur website with homepage as default",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "keywords": ["kidpreneur", "website", "homepage"],
+  "author": "Kidpreneur Team",
+  "license": "MIT"
+}

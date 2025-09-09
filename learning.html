@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Hub | JuniorsHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="main-body">
+  <div class="orbs" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" />
+        <span>JUNIORSHUB</span>
+      </div>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="faq.html">FAQ</a>
+        <a href="ai.html">Chatbot</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="learning.html">Learning</a>
+        <a href="about.html">About us</a>
+        <a href="join.html" class="btn" id="joinBtn">Join</a>
+        <a href="#" class="btn" id="logoutBtn" style="display:none;">Logout</a>
+        <button id="themeToggle" class="btn" title="Toggle day/night mode" style="margin-left:16px;">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero container">
+    <div class="welcome-message" id="welcome-message">
+      <h2>Welcome back, <span id="user-name"></span>! 🎉</h2>
+      <p>Ready to continue your learning journey?</p>
+    </div>
+    <h1 class="title reveal">Learning <span class="brand-gradient">Hub</span></h1>
+    <p class="subtitle reveal">Master the skills you need to become a successful young entrepreneur. Start with Money School, then advance to No-Code Builder.</p>
+  </section>
+
+  <!-- Learning Tabs -->
+  <section class="container">
+    <div class="learning-tabs">
+      <button class="tab-btn active" onclick="switchTab('money-school')" id="money-tab">Money School</button>
+      <button class="tab-btn" onclick="switchTab('nocode-builder')" id="nocode-tab" style="display:none;">No‑Code Builder</button>
+    </div>
+  </section>
+
+  <!-- Money School Section -->
+  <section id="money-school-section" class="learning-section">
+    <div class="container">
+      <!-- Progress Overview -->
+      <div class="progress-overview">
+        <h3>Your Money School Progress</h3>
+        <div class="progress-stats">
+          <div class="stat-card">
+            <h4 id="completed-modules">0</h4>
+            <p>Modules Completed</p>
+          </div>
+          <div class="stat-card">
+            <h4 id="total-progress">0%</h4>
+            <p>Overall Progress</p>
+          </div>
+          <div class="stat-card">
+            <h4 id="projects-created">0</h4>
+            <p>Projects Created</p>
+          </div>
+        </div>
+        <canvas id="progress-chart" style="max-width:740px; width:100%; height:220px; margin: 0 auto 10px; display:block; background:linear-gradient(180deg,#ffffff06,#ffffff03); border:1px solid var(--border); border-radius:16px"></canvas>
+      </div>
+
+      <!-- Money School Modules Grid -->
+      <h2 class="section-title reveal">Money School Modules</h2>
+      <div class="modules-grid">
+        <!-- Profit Module -->
+        <div class="module-card clickable" data-module-id="profit" onclick="window.location.href='module.html?id=profit'">
+          <div class="module-header">
+            <div class="module-badge">Money School</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Profit ≠ Pocket Money</h3>
+          <p class="module-description">Learn the fundamentals of profit, costs, and reinvestment.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Costs Module -->
+        <div class="module-card clickable" data-module-id="costs" onclick="window.location.href='module.html?id=costs'">
+          <div class="module-header">
+            <div class="module-badge">Money School</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Understanding Business Costs</h3>
+          <p class="module-description">Learn about different types of costs and how to manage them effectively.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Pricing Module -->
+        <div class="module-card clickable" data-module-id="pricing" onclick="window.location.href='module.html?id=pricing'">
+          <div class="module-header">
+            <div class="module-badge">Money School</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Smart Pricing Strategies</h3>
+          <p class="module-description">Learn how to price your products or services for success.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Business Costs Module -->
+        <div class="module-card" data-module-id="costs">
+          <div class="module-header">
+            <div class="module-badge">Money School</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Understanding Business Costs</h3>
+          <p class="module-description">Learn about different types of costs in business and how to manage them.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Calculating Profit Margins -->
+        <div class="module-card" data-module-id="calculating-profit-margins">
+          <div class="module-header">
+            <div class="module-badge">Money School</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Calculating Profit Margins</h3>
+          <p class="module-description">Learn how to calculate and understand profit margins for your business.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Locked</span>
+          </div>
+        </div>
+
+        <!-- Pricing Strategies -->
+        <div class="module-card" data-module-id="pricing-strategies">
+          <div class="module-header">
+            <div class="module-badge">Money School</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Pricing Strategies</h3>
+          <p class="module-description">Learn different pricing strategies and when to use them.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Locked</span>
+          </div>
+        </div>
+
+        <!-- Reinvestment Principles -->
+        <div class="module-card" data-module-id="reinvestment-principles">
+          <div class="module-header">
+            <div class="module-badge">Money School</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Reinvestment Principles</h3>
+          <p class="module-description">Learn when and how to reinvest in your business.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Locked</span>
+          </div>
+        </div>
+
+        <!-- Module 2: Budgeting Basics -->
+        <div class="module-card" data-module="budgeting" onclick="openModulePopup('budgeting')">
+          <div class="module-header">
+            <div class="module-badge">Money School</div>
+            <div class="module-status" id="budgeting-status">○</div>
+          </div>
+          <h3 class="module-title">Budgeting Basics</h3>
+          <p class="module-description">Create and manage budgets for your business ventures.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="budgeting-progress" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="budgeting-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Module 3: Investment Fundamentals -->
+        <div class="module-card" data-module="investment" onclick="openModulePopup('investment')">
+          <div class="module-header">
+            <div class="module-badge">Money School</div>
+            <div class="module-status" id="investment-status">○</div>
+          </div>
+          <h3 class="module-title">Investment Fundamentals</h3>
+          <p class="module-description">Understand how to grow your money through smart investments.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="investment-progress" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="investment-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Module 4: Market Research -->
+        <div class="module-card" data-module="research" onclick="openModulePopup('research')">
+          <div class="module-header">
+            <div class="module-badge">Business School</div>
+            <div class="module-status" id="research-status">○</div>
+          </div>
+          <h3 class="module-title">Market Research</h3>
+          <p class="module-description">Learn how to research your target market and competitors.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="research-progress" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="research-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Module 5: Marketing Strategies -->
+        <div class="module-card" data-module="marketing" onclick="openModulePopup('marketing')">
+          <div class="module-header">
+            <div class="module-badge">Business School</div>
+            <div class="module-status" id="marketing-status">○</div>
+          </div>
+          <h3 class="module-title">Marketing Strategies</h3>
+          <p class="module-description">Discover effective ways to promote your business.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="marketing-progress" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="marketing-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Module 6: Customer Service -->
+        <div class="module-card" data-module="service" onclick="openModulePopup('service')">
+          <div class="module-header">
+            <div class="module-badge">Business School</div>
+            <div class="module-status" id="service-status">○</div>
+          </div>
+          <h3 class="module-title">Customer Service</h3>
+          <p class="module-description">Build lasting relationships with your customers.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="service-progress" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="service-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Module 7: Scaling Your Business -->
+        <div class="module-card" data-module="scaling" onclick="openModulePopup('scaling')">
+          <div class="module-header">
+            <div class="module-badge">Growth School</div>
+            <div class="module-status" id="scaling-status">○</div>
+          </div>
+          <h3 class="module-title">Scaling Your Business</h3>
+          <p class="module-description">Learn how to grow your business sustainably.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="scaling-progress" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="scaling-text">Not Started</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue to No-Code Builder (gated) -->
+      <div class="center mt-24">
+        <button id="continue-nocode" class="btn primary" disabled title="Complete all Money School modules to continue">Continue to No‑Code Builder →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- No-Code Builder Section -->
+  <section id="nocode-builder-section" class="learning-section" style="display:none;">
+    <div class="container">
+      <h2 class="section-title reveal">No-Code Builder Modules</h2>
+      <div class="modules-grid">
+        <!-- Introduction to No-Code -->
+        <div class="module-card clickable" data-module-id="nocode-1" onclick="window.location.href='module.html?id=nocode-1'">
+          <div class="module-header">
+            <div class="module-badge">BEGINNER</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Introduction to No-Code</h3>
+          <p class="module-description">Learn what no-code means and explore popular platforms like Webflow, Bubble, and Wix.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Design Fundamentals -->
+        <div class="module-card clickable" data-module-id="nocode-2" onclick="window.location.href='module.html?id=nocode-2'">
+          <div class="module-header">
+            <div class="module-badge">BEGINNER</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Design Fundamentals</h3>
+          <p class="module-description">Master color theory, typography, spacing, and layout principles for beautiful websites.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Webflow Mastery -->
+        <div class="module-card clickable" data-module-id="nocode-3" onclick="window.location.href='module.html?id=nocode-3'">
+          <div class="module-header">
+            <div class="module-badge">INTERMEDIATE</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Webflow Mastery</h3>
+          <p class="module-description">Build responsive websites using Webflow's visual editor and CMS.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- E-commerce Setup -->
+        <div class="module-card clickable" data-module-id="nocode-4" onclick="window.location.href='module.html?id=nocode-4'">
+          <div class="module-header">
+            <div class="module-badge">INTERMEDIATE</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">E-commerce Setup</h3>
+          <p class="module-description">Create online stores with payment processing and inventory management.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- App Development -->
+        <div class="module-card clickable" data-module-id="nocode-5" onclick="window.location.href='module.html?id=nocode-5'">
+          <div class="module-header">
+            <div class="module-badge">ADVANCED</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">App Development</h3>
+          <p class="module-description">Build mobile and web apps using no-code platforms like Bubble and Glide.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Not Started</span>
+          </div>
+        </div>
+
+        <!-- Launch & Scale -->
+        <div class="module-card clickable" data-module-id="nocode-6" onclick="window.location.href='module.html?id=nocode-6'">
+          <div class="module-header">
+            <div class="module-badge">ADVANCED</div>
+            <div class="module-status">○</div>
+          </div>
+          <h3 class="module-title">Launch & Scale</h3>
+          <p class="module-description">Deploy your projects, optimize for performance, and scale your no-code business.</p>
+          <div class="module-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text">Not Started</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container flex-between">
+      <div class="logo opacity-85">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" /> JuniorsHub
+      </div>
+      <div>© <span id="year"></span> JuniorsHub Program • Learn. Build. Launch.</div>
+    </div>
+  </footer>
+
+  <script src="user-database.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Update current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Define modules object first
+    const modules = {
+      'profit': {
+        title: 'Profit ≠ Pocket Money',
+        content: [
+          'Learn costs, pricing, break-even, and how to reinvest.'
+        ],
+        questions: [
+          {
+            question: 'What does profit mean in business?',
+            options: ['Total sales', 'Money left after costs', 'Money borrowed', 'Employee salaries'],
+            correct: 1,
+            explanation: 'Profit is the money left after subtracting all costs from total sales.'
+          }
+        ]
+      },
+      'budgeting': {
+        title: 'Budgeting Basics',
+        content: [
+          'Create and manage budgets for your business ventures.'
+        ],
+        questions: [
+          {
+            question: 'Why is budgeting important?',
+            options: ['To spend all money', 'To plan and control finances', 'To avoid saving', 'To ignore expenses'],
+            correct: 1,
+            explanation: 'Budgeting helps you plan and control your finances.'
+          }
+        ]
+      },
+      'investment': {
+        title: 'Investment Fundamentals',
+        content: [
+          'Understand how to grow your money through smart investments.'
+        ],
+        questions: [
+          {
+            question: 'What is a good investment?',
+            options: ['One that loses money', 'One that grows in value', 'One that is risky', 'One that is not researched'],
+            correct: 1,
+            explanation: 'A good investment grows in value over time.'
+          }
+        ]
+      },
+      'research': {
+        title: 'Market Research',
+        content: [
+          'Learn how to research your target market and competitors.'
+        ],
+        questions: [
+          {
+            question: 'Why do businesses research their market?',
+            options: ['To guess', 'To understand customers and competitors', 'To ignore trends', 'To copy others'],
+            correct: 1,
+            explanation: 'Research helps businesses understand customers and competitors.'
+          }
+        ]
+      },
+      'marketing': {
+        title: 'Marketing Strategies',
+        content: [
+          'Discover effective ways to promote your business.'
+        ],
+        questions: [
+          {
+            question: 'What is the goal of marketing?',
+            options: ['To annoy people', 'To promote your business', 'To spend money', 'To avoid customers'],
+            correct: 1,
+            explanation: 'Marketing is about promoting your business to attract customers.'
+          }
+        ]
+      },
+      'service': {
+        title: 'Customer Service',
+        content: [
+          'Build lasting relationships with your customers.'
+        ],
+        questions: [
+          {
+            question: 'Why is good customer service important?',
+            options: ['To lose customers', 'To build loyalty', 'To ignore feedback', 'To be rude'],
+            correct: 1,
+            explanation: 'Good customer service builds loyalty and keeps customers coming back.'
+          }
+        ]
+      },
+      'scaling': {
+        title: 'Scaling Your Business',
+        content: [
+          'Learn how to grow your business sustainably.'
+        ],
+        questions: [
+          {
+            question: 'What does scaling mean?',
+            options: ['Shrinking', 'Growing sustainably', 'Ignoring growth', 'Spending without planning'],
+            correct: 1,
+            explanation: 'Scaling means growing your business in a sustainable way.'
+          }
+        ]
+      }
+    };
+
+    // Module sequence defines the order in which modules should be unlocked
+    const moduleSequence = ['profit', 'budgeting', 'investment', 'research', 'marketing', 'service', 'scaling'];
+
+    // Check login status and show welcome message
+    function checkLoginAndShowWelcome() {
+      const loggedIn = window.isUserLoggedIn();
+      const user = window.getCurrentUser();
+      if (loggedIn && user) {
+        const userName = document.getElementById('user-name');
+        const welcomeMessage = document.getElementById('welcome-message');
+        const joinBtn = document.getElementById('joinBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        if (userName) userName.textContent = user.name;
+        if (welcomeMessage) welcomeMessage.style.display = 'block';
+        if (joinBtn) joinBtn.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'inline-block';
+
+        // Update module cards based on progress
+        updateModuleStatus();
+      } else {
+        window.location.href = 'join.html';
+      }
+    }
+    
+    // Update module cards to show locked/unlocked status
+    function updateModuleStatus() {
+      const progress = window.userDB.getProgress();
+      let lastCompletedIndex = -1;
+
+      // Find the last completed module
+      moduleSequence.forEach((moduleId, index) => {
+        if (progress[moduleId] === 100) {
+          lastCompletedIndex = index;
+        }
+      });
+
+      // Update each module's status
+      moduleSequence.forEach((moduleId, index) => {
+        const card = document.querySelector(`[data-module="${moduleId}"]`);
+        if (!card) return;
+
+        if (index <= lastCompletedIndex + 1) {
+          // Module is unlocked
+          card.classList.remove('locked');
+          card.style.opacity = '1';
+          card.style.cursor = 'pointer';
+          card.onclick = () => window.location.href = `module.html?id=${moduleId}`;
+        } else {
+          // Module is locked
+          card.classList.add('locked');
+          card.style.opacity = '0.5';
+          card.style.cursor = 'not-allowed';
+          card.onclick = null;
+          const status = card.querySelector('.module-status');
+          if (status) status.innerHTML = '🔒';
+        }
+      });
+    }
+    
+    // Wait for DOM to be fully loaded before checking login
+    document.addEventListener('DOMContentLoaded', function() {
+      checkLoginAndShowWelcome();
+    });
+
+    // Switch between learning tabs
+    function switchTab(tabName) {
+      const moneySection = document.getElementById('money-school-section');
+      const nocodeSection = document.getElementById('nocode-builder-section');
+      const moneyTab = document.getElementById('money-tab');
+      const nocodeTab = document.getElementById('nocode-tab');
+      
+      if (tabName === 'money-school') {
+        moneySection.style.display = 'block';
+        nocodeSection.style.display = 'none';
+        moneyTab.classList.add('active');
+        nocodeTab.classList.remove('active');
+      } else if (tabName === 'nocode-builder') {
+        moneySection.style.display = 'none';
+        nocodeSection.style.display = 'block';
+        moneyTab.classList.remove('active');
+        nocodeTab.classList.add('active');
+      }
+    }
+
+    // Show/hide and enable/disable No-Code Builder button based on Money School completion
+    function checkAllModulesCompleted() {
+      const progress = window.userDB.getProgress();
+      const allModules = ['profit', 'budgeting', 'investment', 'research', 'marketing', 'service', 'scaling'];
+      const completedModules = allModules.filter(moduleId => progress[moduleId] === 100);
+      const btn = document.getElementById('continue-nocode');
+      if (completedModules.length === allModules.length) {
+        btn.disabled = false;
+        btn.removeAttribute('title');
+      } else {
+        btn.disabled = true;
+        btn.setAttribute('title', 'Complete all Money School modules to continue');
+      }
+    }
+    checkAllModulesCompleted();
+    document.getElementById('continue-nocode').addEventListener('click', function() {
+      const progress = window.userDB.getProgress();
+      const allModules = ['profit', 'budgeting', 'investment', 'research', 'marketing', 'service', 'scaling'];
+      const done = allModules.every(m => progress[m] === 100);
+      if (!done) {
+        alert('Please finish all Money School modules first.');
+        return;
+      }
+      window.location.href = 'nocode-builder.html';
+    });
+
+    // Check if all money school modules are completed
+    function checkAllModulesCompleted() {
+      const progress = window.userDB.getProgress();
+      const allModules = ['profit', 'budgeting', 'investment', 'research', 'marketing', 'service', 'scaling'];
+      const completedModules = allModules.filter(moduleId => progress[moduleId] === 100);
+      
+      if (completedModules.length === allModules.length) {
+        // Show no-code builder tab
+        document.getElementById('nocode-tab').style.display = 'inline-block';
+        // Enable continue button
+        const btn = document.getElementById('continue-nocode');
+        if (btn) { btn.disabled = false; btn.removeAttribute('title'); }
+        // Show notification
+        showCompletionNotification();
+      }
+    }
+
+    // Show completion notification
+    function showCompletionNotification() {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #22d3ee, #7c3aed);
+        color: #0b0f19;
+        padding: 16px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        z-index: 1000;
+        box-shadow: 0 10px 30px rgba(34,211,238,0.3);
+        animation: slideIn 0.5s ease-out;
+      `;
+      notification.innerHTML = '🎉 Congratulations! No-Code Builder is now unlocked!';
+      
+      document.body.appendChild(notification);
+      
+      // Remove notification after 5 seconds
+      setTimeout(() => {
+        notification.remove();
+      }, 5000);
+    }
+
+    // Unified module popup for info and quiz
+    function openModulePopup(moduleId) {
+      const module = modules[moduleId];
+      if (!module) return;
+      const oldModal = document.querySelector('.module-modal');
+      if (oldModal) oldModal.remove();
+      const modal = document.createElement('div');
+      modal.className = 'module-modal';
+      modal.innerHTML = `
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>${module.title}</h2>
+            <button class="close-btn" onclick="closeModulePopup()">&times;</button>
+          </div>
+          <div class="modal-body">
+            <h3 style="margin-top:0;">What you'll learn:</h3>
+            <ul style="margin-bottom:24px;">
+              ${module.content.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+            <button class="btn primary" id="start-learning-btn">Start Learning</button>
+            <div id="quiz-section" style="display:none; margin-top:32px;"></div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      document.getElementById('start-learning-btn').onclick = function() {
+        showQuiz(moduleId);
+      };
+    }
+    window.openModulePopup = openModulePopup;
+    function closeModulePopup() {
+      const modal = document.querySelector('.module-modal');
+      if (modal) modal.remove();
+    }
+    window.closeModulePopup = closeModulePopup;
+    function showQuiz(moduleId) {
+      const module = modules[moduleId];
+      if (!module || !module.questions) return;
+      const quizSection = document.getElementById('quiz-section');
+      let currentQuestion = 0;
+      function renderQuestion() {
+        const q = module.questions[currentQuestion];
+        quizSection.innerHTML = `
+          <h3>${q.question}</h3>
+          <div id="options-container"></div>
+          <button id="next-btn" class="btn" style="display:none; margin-top:16px;">Next Question</button>
+          <button id="complete-btn" class="btn primary" style="display:none; margin-top:16px;">Complete Module</button>
+        `;
+        const optionsContainer = quizSection.querySelector('#options-container');
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = opt;
+          btn.onclick = function() {
+            Array.from(optionsContainer.children).forEach(b => b.disabled = true);
+            if (idx === q.correct) {
+              btn.style.background = 'var(--accent)';
+            } else {
+              btn.style.background = '#ef4444';
+            }
+            const explanation = document.createElement('div');
+            explanation.className = 'explanation';
+            explanation.innerHTML = `<p><strong>Explanation:</strong> ${q.explanation}</p>`;
+            optionsContainer.appendChild(explanation);
+            if (currentQuestion < module.questions.length - 1) {
+              quizSection.querySelector('#next-btn').style.display = 'inline-block';
+            } else {
+              quizSection.querySelector('#complete-btn').style.display = 'inline-block';
+            }
+          };
+          optionsContainer.appendChild(btn);
+        });
+        quizSection.querySelector('#next-btn').onclick = function() {
+          currentQuestion++;
+          renderQuestion();
+        };
+        quizSection.querySelector('#complete-btn').onclick = function() {
+          window.userDB.updateProgress(moduleId, 100);
+          closeModulePopup();
+          loadProgress();
+          checkAllModulesCompleted();
+        };
+      }
+      quizSection.style.display = 'block';
+      renderQuestion();
+    }
+    window.showQuiz = showQuiz;
+
+    // Merge No-Code Builder modules data and logic
+    const nocodeModules = {
+      'nocode-1': {
+        title: 'Introduction to No-Code',
+        content: [
+          'What is no-code development?',
+          'Benefits of no-code vs traditional coding',
+          'Popular no-code platforms overview',
+          'Getting started with your first project'
+        ],
+        questions: [
+          {
+            question: 'What is the main advantage of no-code development?',
+            options: ['It requires no learning', 'It allows rapid prototyping', 'It never needs updates', 'It works offline only'],
+            correct: 1,
+            explanation: 'No-code allows rapid prototyping and faster development cycles compared to traditional coding.'
+          },
+          {
+            question: 'Which platform is best for building websites?',
+            options: ['Webflow', 'Excel', 'Photoshop', 'Notepad'],
+            correct: 0,
+            explanation: 'Webflow is specifically designed for building responsive websites with a visual editor.'
+          }
+        ]
+      },
+      'nocode-2': {
+        title: 'Design Fundamentals',
+        content: [
+          'Understanding color theory and palettes',
+          'Typography best practices',
+          'Spacing and layout principles',
+          'Creating visual hierarchy'
+        ],
+        questions: [
+          {
+            question: 'What creates the strongest visual hierarchy?',
+            options: ['Color only', 'Size and contrast', 'Animation', 'Sound'],
+            correct: 1,
+            explanation: 'Size and contrast are the most effective ways to create visual hierarchy in design.'
+          }
+        ]
+      },
+      'nocode-3': {
+        title: 'Webflow Mastery',
+        content: [
+          'Webflow interface overview',
+          'Building responsive layouts',
+          'Using the CMS for dynamic content',
+          'Publishing and hosting your site'
+        ],
+        questions: [
+          {
+            question: 'What does CMS stand for in Webflow?',
+            options: ['Content Management System', 'Creative Media Studio', 'Code Management System', 'Customer Management Service'],
+            correct: 0,
+            explanation: 'CMS stands for Content Management System, allowing you to manage dynamic content easily.'
+          }
+        ]
+      },
+      'nocode-4': {
+        title: 'E-commerce Setup',
+        content: [
+          'Setting up product catalogs',
+          'Payment gateway integration',
+          'Inventory management',
+          'Order processing workflows'
+        ],
+        questions: [
+          {
+            question: 'What is essential for e-commerce success?',
+            options: ['Complex animations', 'Simple checkout process', 'Many colors', 'Loud music'],
+            correct: 1,
+            explanation: 'A simple, streamlined checkout process is crucial for e-commerce conversion rates.'
+          }
+        ]
+      },
+      'nocode-5': {
+        title: 'App Development',
+        content: [
+          'Introduction to mobile app development',
+          'Using Bubble for web apps',
+          'Glide for mobile apps',
+          'Database design and user management'
+        ],
+        questions: [
+          {
+            question: 'Which platform is best for mobile apps?',
+            options: ['Bubble', 'Glide', 'Webflow', 'Excel'],
+            correct: 1,
+            explanation: 'Glide is specifically designed for creating mobile apps from spreadsheets and databases.'
+          }
+        ]
+      },
+      'nocode-6': {
+        title: 'Launch & Scale',
+        content: [
+          'Deployment strategies',
+          'Performance optimization',
+          'SEO and marketing basics',
+          'Scaling your no-code business'
+        ],
+        questions: [
+          {
+            question: 'What is most important for scaling a no-code business?',
+            options: ['More features', 'User feedback and iteration', 'Complex designs', 'Expensive tools'],
+            correct: 1,
+            explanation: 'User feedback and continuous iteration are key to scaling any business successfully.'
+          }
+        ]
+      }
+    };
+    Object.assign(modules, nocodeModules);
+
+    // Initialize page
+    checkLoginAndShowWelcome();
+    checkAllModulesCompleted();
+
+    // Continue button handler
+    const continueBtn = document.getElementById('continue-nocode');
+    if (continueBtn) {
+      continueBtn.addEventListener('click', () => {
+        const progress = window.userDB.getProgress();
+        const allModules = ['profit', 'budgeting', 'investment', 'research', 'marketing', 'service', 'scaling'];
+        const done = allModules.every(m => progress[m] === 100);
+        if (!done) {
+          alert('Please finish all Money School modules first.');
+          return;
+        }
+        switchTab('nocode-builder');
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+    }
+
+    // Open module and start learning
+    function openModule(moduleId) {
+      const module = modules[moduleId];
+      if (!module) return;
+      
+      // Create modal for module
+      const modal = document.createElement('div');
+      modal.className = 'module-modal';
+      modal.innerHTML = `
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>${module.title}</h2>
+            <button class="close-btn" onclick="closeModule()">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div id="learning-container">
+              <div id="lesson-content"></div>
+              <div id="quiz-section" style="display:none;">
+                <h3>Test Your Knowledge</h3>
+                <div class="question-container">
+                  <h3 id="question-text"></h3>
+                  <div id="options-container"></div>
+                  <button id="next-btn" onclick="nextQuestion()" style="display:none;" class="btn">Next Question</button>
+                  <button id="complete-btn" onclick="completeModule('${moduleId}')" style="display:none;" class="btn primary">Complete Module</button>
+                </div>
+              </div>
+              <div id="lesson-navigation" style="margin-top: 20px;">
+                <button id="start-quiz-btn" onclick="startQuiz('${moduleId}')" style="display:none;" class="btn primary">Start Quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(modal);
+      startLearning(moduleId);
+    }
+
+    // Start learning content for module
+    function startLearning(moduleId) {
+      const module = modules[moduleId];
+      if (!module || !module.content) {
+        // If no content, go straight to quiz
+        startQuiz(moduleId);
+        return;
+      }
+      
+      const lessonContent = document.getElementById('lesson-content');
+      const startQuizBtn = document.getElementById('start-quiz-btn');
+      
+      // Display all lesson content
+      let contentHTML = '';
+      module.content.forEach((lesson, index) => {
+        contentHTML += `
+          <div class="lesson-section" style="margin-bottom: 24px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 12px;">
+            <h4 style="color: var(--brand2); margin-bottom: 12px;">${lesson.title}</h4>
+            ${lesson.content}
+          </div>
+        `;
+      });
+      
+      lessonContent.innerHTML = contentHTML;
+      startQuizBtn.style.display = 'block';
+    }
+
+    // Start quiz for module
+    function startQuiz(moduleId) {
+      const module = modules[moduleId];
+      let currentQuestion = 0;
+      
+      // Hide lesson content and show quiz
+      document.getElementById('lesson-content').style.display = 'none';
+      document.getElementById('start-quiz-btn').style.display = 'none';
+      document.getElementById('quiz-section').style.display = 'block';
+      
+      function showQuestion() {
+        const question = module.questions[currentQuestion];
+        document.getElementById('question-text').textContent = question.question;
+        
+        const optionsContainer = document.getElementById('options-container');
+        optionsContainer.innerHTML = '';
+        
+        question.options.forEach((option, index) => {
+          const button = document.createElement('button');
+          button.className = 'option-btn';
+          button.textContent = option;
+          button.onclick = () => selectAnswer(index, question.correct);
+          optionsContainer.appendChild(button);
+        });
+      }
+      
+      function selectAnswer(selected, correct) {
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach((btn, index) => {
+          btn.disabled = true;
+          if (index === correct) {
+            btn.style.background = 'var(--accent)';
+          } else if (index === selected && index !== correct) {
+            btn.style.background = '#ef4444';
+          }
+        });
+        
+        // Show explanation
+        const explanation = document.createElement('div');
+        explanation.className = 'explanation';
+        explanation.innerHTML = `<p><strong>Explanation:</strong> ${module.questions[currentQuestion].explanation}</p>`;
+        document.getElementById('options-container').appendChild(explanation);
+        
+        if (currentQuestion < module.questions.length - 1) {
+          document.getElementById('next-btn').style.display = 'block';
+        } else {
+          document.getElementById('complete-btn').style.display = 'block';
+        }
+      }
+      
+      window.nextQuestion = function() {
+        currentQuestion++;
+        if (currentQuestion < module.questions.length) {
+          showQuestion();
+          document.getElementById('next-btn').style.display = 'none';
+        }
+      };
+      
+      showQuestion();
+    }
+
+    // Complete module
+    function completeModule(moduleId) {
+      window.userDB.updateProgress(moduleId, 100);
+      closeModule();
+      loadProgress();
+      checkAllModulesCompleted();
+    }
+
+    // Close module modal
+    function closeModule() {
+      const modal = document.querySelector('.module-modal');
+      if (modal) {
+        modal.remove();
+      }
+    }
+
+    // Initialize progress on page load
+    loadProgress();
+
+    // Expand/collapse No-Code Builder module card details
+    function expandModuleCard(card, moduleId) {
+      const details = card.querySelector('.module-details');
+      if (details) {
+        details.classList.toggle('hidden');
+      }
+    }
+    window.expandModuleCard = expandModuleCard;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // No-code builder modules data
+      const modules = {
+        'nocode-1': {
+          title: 'Introduction to No-Code',
+          content: [
+            'What is no-code development?',
+            'Benefits of no-code vs traditional coding',
+            'Popular no-code platforms overview',
+            'Getting started with your first project'
+          ],
+          questions: [
+            {
+              question: 'What is the main advantage of no-code development?',
+              options: ['It requires no learning', 'It allows rapid prototyping', 'It never needs updates', 'It works offline only'],
+              correct: 1,
+              explanation: 'No-code allows rapid prototyping and faster development cycles compared to traditional coding.'
+            },
+            {
+              question: 'Which platform is best for building websites?',
+              options: ['Webflow', 'Excel', 'Photoshop', 'Notepad'],
+              correct: 0,
+              explanation: 'Webflow is specifically designed for building responsive websites with a visual editor.'
+            }
+          ]
+        },
+        'nocode-2': {
+          title: 'Design Fundamentals',
+          content: [
+            'Understanding color theory and palettes',
+            'Typography best practices',
+            'Spacing and layout principles',
+            'Creating visual hierarchy'
+          ],
+          questions: [
+            {
+              question: 'What creates the strongest visual hierarchy?',
+              options: ['Color only', 'Size and contrast', 'Animation', 'Sound'],
+              correct: 1,
+              explanation: 'Size and contrast are the most effective ways to create visual hierarchy in design.'
+            }
+          ]
+        },
+        'nocode-3': {
+          title: 'Webflow Mastery',
+          content: [
+            'Webflow interface overview',
+            'Building responsive layouts',
+            'Using the CMS for dynamic content',
+            'Publishing and hosting your site'
+          ],
+          questions: [
+            {
+              question: 'What does CMS stand for in Webflow?',
+              options: ['Content Management System', 'Creative Media Studio', 'Code Management System', 'Customer Management Service'],
+              correct: 0,
+              explanation: 'CMS stands for Content Management System, allowing you to manage dynamic content easily.'
+            }
+          ]
+        },
+        'nocode-4': {
+          title: 'E-commerce Setup',
+          content: [
+            'Setting up product catalogs',
+            'Payment gateway integration',
+            'Inventory management',
+            'Order processing workflows'
+          ],
+          questions: [
+            {
+              question: 'What is essential for e-commerce success?',
+              options: ['Complex animations', 'Simple checkout process', 'Many colors', 'Loud music'],
+              correct: 1,
+              explanation: 'A simple, streamlined checkout process is crucial for e-commerce conversion rates.'
+            }
+          ]
+        },
+        'nocode-5': {
+          title: 'App Development',
+          content: [
+            'Introduction to mobile app development',
+            'Using Bubble for web apps',
+            'Glide for mobile apps',
+            'Database design and user management'
+          ],
+          questions: [
+            {
+              question: 'Which platform is best for mobile apps?',
+              options: ['Bubble', 'Glide', 'Webflow', 'Excel'],
+              correct: 1,
+              explanation: 'Glide is specifically designed for creating mobile apps from spreadsheets and databases.'
+            }
+          ]
+        },
+        'nocode-6': {
+          title: 'Launch & Scale',
+          content: [
+            'Deployment strategies',
+            'Performance optimization',
+            'SEO and marketing basics',
+            'Scaling your no-code business'
+          ],
+          questions: [
+            {
+              question: 'What is most important for scaling a no-code business?',
+              options: ['More features', 'User feedback and iteration', 'Complex designs', 'Expensive tools'],
+              correct: 1,
+              explanation: 'User feedback and continuous iteration are key to scaling any business successfully.'
+            }
+          ]
+        },
+        'profit': {
+          title: 'Profit ≠ Pocket Money',
+          content: [
+            'Learn costs, pricing, break-even, and how to reinvest.'
+          ],
+          questions: [
+            {
+              question: 'What does profit mean in business?',
+              options: ['Total sales', 'Money left after costs', 'Money borrowed', 'Employee salaries'],
+              correct: 1,
+              explanation: 'Profit is the money left after subtracting all costs from total sales.'
+            }
+          ]
+        },
+        'budgeting': {
+          title: 'Budgeting Basics',
+          content: [
+            'Create and manage budgets for your business ventures.'
+          ],
+          questions: [
+            {
+              question: 'Why is budgeting important?',
+              options: ['To spend all money', 'To plan and control finances', 'To avoid saving', 'To ignore expenses'],
+              correct: 1,
+              explanation: 'Budgeting helps you plan and control your finances.'
+            }
+          ]
+        },
+        'investment': {
+          title: 'Investment Fundamentals',
+          content: [
+            'Understand how to grow your money through smart investments.'
+          ],
+          questions: [
+            {
+              question: 'What is a good investment?',
+              options: ['One that loses money', 'One that grows in value', 'One that is risky', 'One that is not researched'],
+              correct: 1,
+              explanation: 'A good investment grows in value over time.'
+            }
+          ]
+        },
+        'research': {
+          title: 'Market Research',
+          content: [
+            'Learn how to research your target market and competitors.'
+          ],
+          questions: [
+            {
+              question: 'Why do businesses research their market?',
+              options: ['To guess', 'To understand customers and competitors', 'To ignore trends', 'To copy others'],
+              correct: 1,
+              explanation: 'Research helps businesses understand customers and competitors.'
+            }
+          ]
+        },
+        'marketing': {
+          title: 'Marketing Strategies',
+          content: [
+            'Discover effective ways to promote your business.'
+          ],
+          questions: [
+            {
+              question: 'What is the goal of marketing?',
+              options: ['To annoy people', 'To promote your business', 'To spend money', 'To avoid customers'],
+              correct: 1,
+              explanation: 'Marketing is about promoting your business to attract customers.'
+            }
+          ]
+        },
+        'service': {
+          title: 'Customer Service',
+          content: [
+            'Build lasting relationships with your customers.'
+          ],
+          questions: [
+            {
+              question: 'Why is good customer service important?',
+              options: ['To lose customers', 'To build loyalty', 'To ignore feedback', 'To be rude'],
+              correct: 1,
+              explanation: 'Good customer service builds loyalty and keeps customers coming back.'
+            }
+          ]
+        },
+        'scaling': {
+          title: 'Scaling Your Business',
+          content: [
+            'Learn how to grow your business sustainably.'
+          ],
+          questions: [
+            {
+              question: 'What does scaling mean?',
+              options: ['Shrinking', 'Growing sustainably', 'Ignoring growth', 'Spending without planning'],
+              correct: 1,
+              explanation: 'Scaling means growing your business in a sustainable way.'
+            }
+          ]
+        }
+      };
+
+      // Open module modal
+      function openModulePopup(moduleId) {
+        const module = modules[moduleId];
+        if (!module) return;
+        const oldModal = document.querySelector('.module-modal');
+        if (oldModal) oldModal.remove();
+        const modal = document.createElement('div');
+        modal.className = 'module-modal';
+        modal.innerHTML = `
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2>${module.title}</h2>
+              <button class="close-btn" onclick="closeModulePopup()">&times;</button>
+            </div>
+            <div class="modal-body">
+              <h3 style="margin-top:0;">What you'll learn:</h3>
+              <ul style="margin-bottom:24px;">
+                ${module.content.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+              <button class="btn primary" id="start-learning-btn">Start Learning</button>
+              <div id="quiz-section" style="display:none; margin-top:32px;"></div>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        document.getElementById('start-learning-btn').onclick = function() {
+          showQuiz(moduleId);
+        };
+      }
+      window.openModulePopup = openModulePopup;
+      function closeModulePopup() {
+        const modal = document.querySelector('.module-modal');
+        if (modal) modal.remove();
+      }
+      window.closeModulePopup = closeModulePopup;
+      function showQuiz(moduleId) {
+        const module = modules[moduleId];
+        if (!module || !module.questions) return;
+        const quizSection = document.getElementById('quiz-section');
+        let currentQuestion = 0;
+        function renderQuestion() {
+          const q = module.questions[currentQuestion];
+          quizSection.innerHTML = `
+            <h3>${q.question}</h3>
+            <div id="options-container"></div>
+            <button id="next-btn" class="btn" style="display:none; margin-top:16px;">Next Question</button>
+            <button id="complete-btn" class="btn primary" style="display:none; margin-top:16px;">Complete Module</button>
+          `;
+          const optionsContainer = quizSection.querySelector('#options-container');
+          q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.onclick = function() {
+              Array.from(optionsContainer.children).forEach(b => b.disabled = true);
+              if (idx === q.correct) {
+                btn.style.background = 'var(--accent)';
+              } else {
+                btn.style.background = '#ef4444';
+              }
+              const explanation = document.createElement('div');
+              explanation.className = 'explanation';
+              explanation.innerHTML = `<p><strong>Explanation:</strong> ${q.explanation}</p>`;
+              optionsContainer.appendChild(explanation);
+              if (currentQuestion < module.questions.length - 1) {
+                quizSection.querySelector('#next-btn').style.display = 'inline-block';
+              } else {
+                quizSection.querySelector('#complete-btn').style.display = 'inline-block';
+              }
+            };
+            optionsContainer.appendChild(btn);
+          });
+          quizSection.querySelector('#next-btn').onclick = function() {
+            currentQuestion++;
+            renderQuestion();
+          };
+          quizSection.querySelector('#complete-btn').onclick = function() {
+            window.userDB.updateProgress(moduleId, 100);
+            closeModulePopup();
+            loadProgress();
+            checkAllModulesCompleted();
+          };
+        }
+        quizSection.style.display = 'block';
+        renderQuestion();
+      }
+      window.showQuiz = showQuiz;
+    });
+  </script>
+
+  <!-- Module Details Modal -->
+  <div id="module-modal" class="module-modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <button class="close-btn" onclick="closeModuleDetails()">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+  <script>
+  function showModuleDetails(moduleId) {
+    const modal = document.getElementById('module-modal');
+    const title = document.getElementById('modal-title');
+    const body = document.getElementById('modal-body');
+    modal.classList.remove('hidden');
+    if(moduleId === 'module1') {
+      title.textContent = 'Intro to No-Code Builder';
+      body.innerHTML = '<p>This module introduces you to the world of no-code development. You will learn about the tools and platforms that allow you to build apps without writing any code. Explore the drag-and-drop interface and understand how logic and design come together to create functional applications.</p>';
+    } else if(moduleId === 'module2') {
+      title.textContent = 'Design Your First App';
+      body.innerHTML = '<p>In this module, you will design your very first app. Learn how to select layouts, add interactive features, and customize the look and feel of your application. We will guide you through best practices for user experience and visual design.</p>';
+    } else if(moduleId === 'module3') {
+      title.textContent = 'Launch & Share';
+      body.innerHTML = '<p>This module covers the steps to launch your app and share it with others. Discover how to publish your project, test it, and distribute it to friends, family, or a wider audience. Get tips on promoting your app and gathering feedback for future improvements.</p>';
+    }
+  }
+  function closeModuleDetails() {
+    document.getElementById('module-modal').classList.add('hidden');
+  }
+  </script>
+
+  <style>
+    .learning-tabs {
+      display: flex;
+      gap: 16px;
+      margin: 40px 0;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      border: 2px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--brand2), var(--brand1));
+      color: #0b0f19;
+      border-color: transparent;
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: var(--brand2);
+      color: var(--text);
+    }
+
+    .learning-section {
+      padding: 40px 0;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .module-card {
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .module-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+    
+    .module-card:active {
+      transform: translateY(-2px);
+    }
+
+    .module-card.clickable {
+      cursor: pointer;
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    
+    .module-card.clickable:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+    
+    .module-card.clickable:active {
+      transform: translateY(-2px);
+    }
+
+    .module-card .module-header {
+      margin-bottom: 16px;
+    }
+
+    .module-card .module-title {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .module-card .module-description {
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .module-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .module-modal.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      animation: slideIn 0.5s ease-out;
+    }
+
+    .modal-header {
+      background: var(--brand1);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 24px;
+      background: #f9f9f9;
+    }
+
+    #learning-container {
+      max-height: 400px;
+      overflow-y: auto;
+      margin-top: 16px;
+    }
+
+    .question-container {
+      margin-top: 16px;
+    }
+
+    .option-btn {
+      background: var(--brand2);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .option-btn:hover {
+      background: var(--brand1);
+    }
+
+    .explanation {
+      background: rgba(34, 211, 238, 0.1);
+      color: #0b0f19;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</body>
+</html>

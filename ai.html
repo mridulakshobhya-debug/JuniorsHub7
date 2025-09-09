@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Chatbot | Kidpreneur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="orbs" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" />
+        <span>JUNIORSHUB</span>
+      </div>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="faq.html">FAQ</a>
+        <a href="ai.html">Chatbot</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="learning.html">Learning</a>
+        <a href="about.html">About us</a>
+        <a href="join.html" class="btn" id="joinBtn">Join</a>
+        <a href="#" class="btn" id="logoutBtn" style="display:none;">Logout</a>
+        <button id="themeToggle" class="btn" title="Toggle day/night mode" style="margin-left:16px;">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="center" id="gate" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;">
+    <div class="card" style="background: var(--card); border-radius: 24px; box-shadow: 0 20px 40px #00000050; padding: 48px 32px; max-width: 480px; text-align: center; margin: 0 auto;">
+      <h1 style="font-size: 2.2rem; margin-bottom: 12px; color: var(--text);">Login Required</h1>
+      <p style="color: var(--muted); margin-bottom: 24px;">Please login to access Nova, our AI assistant.</p>
+      <a class="btn primary" href="join.html" style="display: inline-block; padding: 1rem 2rem; border-radius: 14px; font-weight: 800; background: linear-gradient(135deg, #22d3ee, #7c3aed); color: #0b0f19; border: none; text-decoration: none; box-shadow: 0 10px 30px #00000060;">Go to Login</a>
+    </div>
+  </div>
+
+  <div id="chatUI" class="chat-ui" style="display:none">
+    <div class="container chat-container">
+      <aside class="card chat-aside">
+        <div class="chat-header">
+          <div class="chat-icon"></div>
+          <h3 class="chat-title">Nova — Offline Chatbot</h3>
+        </div>
+        <p class="subtitle">Works fully offline. Uses TF–IDF + cosine similarity on your mini knowledge base.</p>
+        <h4>Knowledge Base</h4>
+        <div id="kbList" class="faq-list"></div>
+        <div class="chat-training">
+          <h5>Add Q → A</h5>
+          <input id="newQ" type="text" placeholder="Question (what might users ask?)" />
+          <input id="newA" type="text" placeholder="Answer (your response)" />
+          <button id="addKb" class="btn">Add to KB</button>
+          <button id="clearKb" class="btn">Clear KB</button>
+          <p class="subtitle">Tip: Add 10-30 pairs for best results. Saved in your browser (localStorage).</p>
+        </div>
+        <button id="exportKb" class="btn chat-export">Export KB</button>
+      </aside>
+      <main class="card chat-main">
+        <div id="chatArea" class="chat-area"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Type your question..." class="chat-input" required />
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="user-database.js"></script>
+  <script>
+    // Check login status on page load
+    function checkLoginStatus() {
+      const loggedIn = window.isUserLoggedIn();
+      const gate = document.getElementById('gate');
+      const chatUI = document.getElementById('chatUI');
+      
+      if (loggedIn) {
+        gate.style.display = 'none';
+        chatUI.style.display = 'block';
+      } else {
+        gate.style.display = 'block';
+        chatUI.style.display = 'none';
+      }
+    }
+
+    // Check navbar login status
+    function checkNavbarStatus() {
+      if (window.isUserLoggedIn()) {
+        document.getElementById('joinBtn').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'inline-block';
+      } else {
+        document.getElementById('joinBtn').style.display = 'inline-block';
+        document.getElementById('logoutBtn').style.display = 'none';
+      }
+    }
+
+    // Initialize page
+    checkLoginStatus();
+    checkNavbarStatus();
+
+    // Minimal KB
+    const defaultKb = [
+      {q:'what is kidpreneur', a:'A kidpreneur is a young person who starts a small venture to learn creativity, responsibility, and money skills with adult guidance.'},
+      {q:'is it safe for kids to be entrepreneurs', a:'Yes, with adult supervision, clear boundaries, and a focus on learning over profit. Keep data private and avoid handling payments directly.'},
+      {q:'give kidpreneur ideas', a:'Try a sticker shop, tutoring buddies, pet care, snack stand, or a mini coding helper. Start small and ask for feedback.'},
+      {q:'how do i price my product', a:'List your costs, add a small margin for effort, and make sure it is fair and transparent. For learning projects, you can also offer it free.'}
+    ];
+    const kb = JSON.parse(localStorage.getItem('kidprenuerKB') || 'null') || defaultKb;
+    const kbList = document.getElementById('kbList');
+    kbList.innerHTML = kb.map(item=>`<details><summary>Q: ${item.q}</summary><p>${item.a}</p></details>`).join('');
+
+    // TF-IDF + cosine (simple implementation)
+    const tokenize = s => s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean);
+    const termFreq = tokens => tokens.reduce((m,t)=>{m[t]=(m[t]||0)+1;return m;},{});
+    const idf = (docs) => {
+      const df = {};
+      docs.forEach(d=>{ const seen=new Set(Object.keys(d)); seen.forEach(t=>df[t]=(df[t]||0)+1); });
+      const N = docs.length; const result={};
+      Object.keys(df).forEach(t=>{ result[t] = Math.log((N+1)/(df[t]+1))+1; });
+      return result;
+    };
+    const docsTF = kb.map(x=>termFreq(tokenize(x.q + ' ' + x.a)));
+    const idfMap = idf(docsTF);
+    const toVec = (tf) => {
+      const vec = {};
+      Object.keys(tf).forEach(t=>{ vec[t]= (tf[t]) * (idfMap[t]||0); });
+      return vec;
+    };
+    const dot = (a,b)=>{ let s=0; const keys = a.length && Array.isArray(a)?a:Object.keys(a); keys.forEach(k=>{ if(b[k]) s+= (a[k]||0)*(b[k]||0); }); return s; };
+    const mag = (v)=> Math.sqrt(Object.values(v).reduce((s,x)=>s+x*x,0));
+    const cosSim = (a,b)=>{ const d = dot(a,b); const m = mag(a)*mag(b); return m? d/m : 0; };
+
+    const kbVecs = docsTF.map(toVec);
+
+    const chatArea = document.getElementById('chatArea');
+    const input = document.getElementById('chatInput');
+    const form = document.getElementById('chatForm');
+
+    const addMsg = (text, role) => {
+      const bubble = document.createElement('div');
+      bubble.style.margin = '8px 0';
+      bubble.style.padding = '12px 16px';
+      bubble.style.borderRadius = '14px';
+      bubble.style.maxWidth = '820px';
+      bubble.style.background = role==='user' ? 'linear-gradient(180deg,#ffffff14,#ffffff08)' : 'linear-gradient(180deg,#0c1326,#0a1020)';
+      bubble.style.border = '1px solid var(--border)';
+      bubble.textContent = text;
+      chatArea.appendChild(bubble);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    };
+
+    addMsg("Hi! I’m Nova. I work offline and answer using a small knowledge base. Ask me about kidpreneurship or add your own Q→A pairs!", 'bot');
+
+    form.onsubmit = (e)=>{
+      e.preventDefault();
+      const q = input.value.trim();
+      if(!q) return; addMsg(q,'user'); input.value='';
+      const qVec = toVec(termFreq(tokenize(q)));
+      let best = {idx:-1,score:0};
+      kbVecs.forEach((v,i)=>{ const s = cosSim(v, qVec); if(s>best.score) best={idx:i,score:s}; });
+      const answer = best.idx>=0 ? kb[best.idx].a+` (score: ${best.score.toFixed(2)})` : 'I could not find that. Try adding it to the knowledge base!';
+      addMsg(answer, 'bot');
+    };
+
+    const updateKbDisplay = () => {
+      kbList.innerHTML = kb.map(item=>`<details><summary>Q: ${item.q}</summary><p>${item.a}</p></details>`).join('');
+      // Rebuild vectors after KB changes
+      const docsTF = kb.map(x=>termFreq(tokenize(x.q + ' ' + x.a)));
+      const idfMap = idf(docsTF);
+      kbVecs.length = 0; kbVecs.push(...docsTF.map(toVec));
+    };
+
+    document.getElementById('addKb').onclick = ()=>{
+      const q = document.getElementById('newQ').value.trim();
+      const a = document.getElementById('newA').value.trim();
+      if(!q || !a){ alert('Please fill both question and answer.'); return; }
+      kb.push({q,a}); localStorage.setItem('kidprenuerKB', JSON.stringify(kb));
+      document.getElementById('newQ').value=''; document.getElementById('newA').value='';
+      updateKbDisplay();
+    };
+
+    document.getElementById('clearKb').onclick = ()=>{
+      if(confirm('Clear all knowledge base entries?')){
+        kb.length = 0; localStorage.setItem('kidprenuerKB', JSON.stringify(kb));
+        updateKbDisplay();
+      }
+    };
+
+    document.getElementById('exportKb').onclick = ()=>{
+      const blob = new Blob([JSON.stringify(kb,null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='kidprenuer-kb.json'; a.click(); URL.revokeObjectURL(url);
+    };
+  </script>
+  <footer>
+    <div class="container flex-between">
+      <div class="logo opacity-85">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" /> JuniorsHub
+      </div>
+      <div>© <span id="year"></span> JuniorsHub Program • Learn. Build. Launch.</div>
+    </div>
+  </footer>
+</body>
+</html>
+
+

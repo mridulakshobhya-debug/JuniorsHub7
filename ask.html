@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot | Kidpreneur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="orbs" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" />
+        <span>JUNIORSHUB</span>
+      </div>
+      <nav>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="faq.html">FAQ</a>
+        <a href="ai.html">Chatbot</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="learning.html">Learning</a>
+        <a href="about.html">About us</a>
+        <a href="join.html" class="btn" id="joinBtn">Join</a>
+        <a href="#" class="btn" id="logoutBtn" style="display:none;">Logout</a>
+        <button id="themeToggle" class="btn" title="Toggle day/night mode" style="margin-left:16px;">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="center" id="gate" style="display:none">
+    <div class="card">
+      <h1>Login Required</h1>
+      <p class="subtitle">Please login to access Nova, our AI assistant.</p>
+      <a class="btn primary" href="join.html">Go to Login</a>
+    </div>
+  </div>
+
+  <div class="center" id="chatbotAccess" style="display:none">
+    <div class="card">
+      <h1>Welcome to Nova</h1>
+      <p class="subtitle">Your AI assistant is ready to help with your entrepreneurial journey!</p>
+      <a class="btn primary" href="ai.html">Open Chatbot</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container flex-between">
+      <div class="logo opacity-85">
+        <img src="images/logo.png" alt="JuniorsHub Logo" class="logo-img" /> JuniorsHub
+      </div>
+      <div>© <span id="year"></span> JuniorsHub Program • Learn. Build. Launch.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Check login status on page load
+    function checkLoginStatus() {
+      const loggedIn = localStorage.getItem('kidprenuerLoggedIn') === '1';
+      const gate = document.getElementById('gate');
+      const chatbotAccess = document.getElementById('chatbotAccess');
+      
+      if (loggedIn) {
+        gate.style.display = 'none';
+        chatbotAccess.style.display = 'block';
+      } else {
+        gate.style.display = 'block';
+        chatbotAccess.style.display = 'none';
+      }
+    }
+
+    // Initialize page
+    checkLoginStatus();
+  </script>
+</body>
+</html>
